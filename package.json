@@ -1,0 +1,41 @@
+{
+  "name": "chatwharf",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "homepage": "https://github.com/Madevhq/chatwharf#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Madevhq/chatwharf.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Madevhq/chatwharf/issues"
+  },
+  "description": "Chatwharf: Chrome extension that exports your ChatGPT conversations and projects to HTML, Markdown, Open WebUI JSON and raw JSON. Local only.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "vite build && vite build -c vite.content.config.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "lint": "eslint .",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/chrome": "0.3.9",
+    "@types/node": "24.19.4",
+    "ajv": "8.20.0",
+    "eslint": "10.16.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "marked": "18.4.0"
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "chat": {
+    "title": "Synthetic: test/1 \"all features\"",
+    "models": [
+      "gpt-test",
+      "gpt-test-thinking"
+    ],
+    "timestamp": 1800000000500,
+    "history": {
+      "currentId": "a5-new",
+      "messages": {
+        "u1": {
+          "id": "u1",
+          "parentId": null,
+          "childrenIds": [
+            "a1"
+          ],
+          "role": "user",
+          "content": "*[Image: photo.png (image/png). Not included in this export]*\n\n*[Attachment: notes.pdf (application/pdf)]*\n\nDescribe &lt;script>alert(1)&lt;/script> this",
+          "timestamp": 1800000010,
+          "done": true,
+          "models": [
+            "gpt-test"
+          ]
+        },
+        "a1": {
+          "id": "a1",
+          "parentId": "u1",
+          "childrenIds": [
+            "u2"
+          ],
+          "role": "assistant",
+          "content": "It shows a cat. &lt;img src=x onerror=alert(1)> [click](#unsafe-link-removed) [image: remote](https://example.com/x.png)",
+          "timestamp": 1800000006,
+          "done": true,
+          "model": "gpt-test"
+        },
+        "u2": {
+          "id": "u2",
+          "parentId": "a1",
+          "childrenIds": [
+            "a2"
+          ],
+          "role": "user",
+          "content": "What is the weather in Lisbon?",
+          "timestamp": 1800000030,
+          "done": true,
+          "models": [
+            "gpt-test"
+          ]
+        },
+        "a2": {
+          "id": "a2",
+          "parentId": "u2",
+          "childrenIds": [
+            "u3"
+          ],
+          "role": "assistant",
+          "content": "It is sunny in Lisbon today. ([weather.example](<https://weather.example/lisbon>), [News Example](<https://news.example/lisbon>))\n\nSee [the forecast page](<https://weather.example/lisbon>) or [the docs](<https://docs.example/page>).\n\n**Sources**\n\n1. [Lisbon forecast (search)](<https://weather.example/lisbon>) · weather.example\n2. [Lisbon news](<https://news.example/lisbon>) · News Example\n3. [the docs](<https://docs.example/page>) · docs.example",
+          "timestamp": 1800000035,
+          "done": true,
+          "model": "gpt-test-thinking"
+        },
+        "u3": {
+          "id": "u3",
+          "parentId": "a2",
+          "childrenIds": [
+            "a3-img"
+          ],
+          "role": "user",
+          "content": "Draw a cat",
+          "timestamp": 1800000040,
+          "done": true,
+          "models": [
+            "gpt-test"
+          ]
+        },
+        "a3-img": {
+          "id": "a3-img",
+          "parentId": "u3",
+          "childrenIds": [
+            "u4"
+          ],
+          "role": "assistant",
+          "content": "*[Generated image: Sleepy cat (1024×768, image/png). Not included in this export]*",
+          "timestamp": 1800000042,
+          "done": true,
+          "model": "gpt-test"
+        },
+        "u4": {
+          "id": "u4",
+          "parentId": "a3-img",
+          "childrenIds": [
+            "a4"
+          ],
+          "role": "user",
+          "content": "Write a poem",
+          "timestamp": 1800000050,
+          "done": true,
+          "models": [
+            "gpt-test"
+          ]
+        },
+        "a4": {
+          "id": "a4",
+          "parentId": "u4",
+          "childrenIds": [
+            "u5"
+          ],
+          "role": "assistant",
+          "content": "Here you go:\n\n> **Writing: Greetings**\n>\n> Roses hum,\n> servers glow.\n\nAnd some code:\n\n```python\nprint(\"hi\")\n```\n\nand it continues here.",
+          "timestamp": 1800000051,
+          "done": true,
+          "model": "gpt-test"
+        },
+        "u5": {
+          "id": "u5",
+          "parentId": "a4",
+          "childrenIds": [
+            "a5-run1"
+          ],
+          "role": "user",
+          "content": "Remind me daily",
+          "timestamp": 1800000060,
+          "done": true,
+          "models": [
+            "gpt-test"
+          ]
+        },
+        "a5-run1": {
+          "id": "a5-run1",
+          "parentId": "u5",
+          "childrenIds": [
+            "a5-run2"
+          ],
+          "role": "assistant",
+          "content": "Run 1",
+          "timestamp": 1800000061,
+          "done": true,
+          "model": "gpt-test"
+        },
+        "a5-run2": {
+          "id": "a5-run2",
+          "parentId": "a5-run1",
+          "childrenIds": [
+            "a5-new"
+          ],
+          "role": "assistant",
+          "content": "Run 2",
+          "timestamp": 1800000062,
+          "done": true,
+          "model": "gpt-test"
+        },
+        "a5-new": {
+          "id": "a5-new",
+          "parentId": "a5-run2",
+          "childrenIds": [],
+          "role": "assistant",
+          "content": "*[unsupported content: hologram_v9]*",
+          "timestamp": 1800000063,
+          "done": true,
+          "model": "gpt-test"
+        }
+      }
+    },
+    "messages": [
+      {
+        "id": "u1",
+        "parentId": null,
+        "childrenIds": [
+          "a1"
+        ],
+        "role": "user",
+        "content": "*[Image: photo.png (image/png). Not included in this export]*\n\n*[Attachment: notes.pdf (application/pdf)]*\n\nDescribe &lt;script>alert(1)&lt;/script> this",
+        "timestamp": 1800000010,
+        "done": true,
+        "models": [
+          "gpt-test"
+        ]
+      },
+      {
+        "id": "a1",
+        "parentId": "u1",
+        "childrenIds": [
+          "u2"
+        ],
+        "role": "assistant",
+        "content": "It shows a cat. &lt;img src=x onerror=alert(1)> [click](#unsafe-link-removed) [image: remote](https://example.com/x.png)",
+        "timestamp": 1800000006,
+        "done": true,
+        "model": "gpt-test"
+      },
+      {
+        "id": "u2",
+        "parentId": "a1",
+        "childrenIds": [
+          "a2"
+        ],
+        "role": "user",
+        "content": "What is the weather in Lisbon?",
+        "timestamp": 1800000030,
+        "done": true,
+        "models": [
+          "gpt-test"
+        ]
+      },
+      {
+        "id": "a2",
+        "parentId": "u2",
+        "childrenIds": [
+          "u3"
+        ],
+        "role": "assistant",
+        "content": "It is sunny in Lisbon today. ([weather.example](<https://weather.example/lisbon>), [News Example](<https://news.example/lisbon>))\n\nSee [the forecast page](<https://weather.example/lisbon>) or [the docs](<https://docs.example/page>).\n\n**Sources**\n\n1. [Lisbon forecast (search)](<https://weather.example/lisbon>) · weather.example\n2. [Lisbon news](<https://news.example/lisbon>) · News Example\n3. [the docs](<https://docs.example/page>) · docs.example",
+        "timestamp": 1800000035,
+        "done": true,
+        "model": "gpt-test-thinking"
+      },
+      {
+        "id": "u3",
+        "parentId": "a2",
+        "childrenIds": [
+          "a3-img"
+        ],
+        "role": "user",
+        "content": "Draw a cat",
+        "timestamp": 1800000040,
+        "done": true,
+        "models": [
+          "gpt-test"
+        ]
+      },
+      {
+        "id": "a3-img",
+        "parentId": "u3",
+        "childrenIds": [
+          "u4"
+        ],
+        "role": "assistant",
+        "content": "*[Generated image: Sleepy cat (1024×768, image/png). Not included in this export]*",
+        "timestamp": 1800000042,
+        "done": true,
+        "model": "gpt-test"
+      },
+      {
+        "id": "u4",
+        "parentId": "a3-img",
+        "childrenIds": [
+          "a4"
+        ],
+        "role": "user",
+        "content": "Write a poem",
+        "timestamp": 1800000050,
+        "done": true,
+        "models": [
+          "gpt-test"
+        ]
+      },
+      {
+        "id": "a4",
+        "parentId": "u4",
+        "childrenIds": [
+          "u5"
+        ],
+        "role": "assistant",
+        "content": "Here you go:\n\n> **Writing: Greetings**\n>\n> Roses hum,\n> servers glow.\n\nAnd some code:\n\n```python\nprint(\"hi\")\n```\n\nand it continues here.",
+        "timestamp": 1800000051,
+        "done": true,
+        "model": "gpt-test"
+      },
+      {
+        "id": "u5",
+        "parentId": "a4",
+        "childrenIds": [
+          "a5-run1"
+        ],
+        "role": "user",
+        "content": "Remind me daily",
+        "timestamp": 1800000060,
+        "done": true,
+        "models": [
+          "gpt-test"
+        ]
+      },
+      {
+        "id": "a5-run1",
+        "parentId": "u5",
+        "childrenIds": [
+          "a5-run2"
+        ],
+        "role": "assistant",
+        "content": "Run 1",
+        "timestamp": 1800000061,
+        "done": true,
+        "model": "gpt-test"
+      },
+      {
+        "id": "a5-run2",
+        "parentId": "a5-run1",
+        "childrenIds": [
+          "a5-new"
+        ],
+        "role": "assistant",
+        "content": "Run 2",
+        "timestamp": 1800000062,
+        "done": true,
+        "model": "gpt-test"
+      },
+      {
+        "id": "a5-new",
+        "parentId": "a5-run2",
+        "childrenIds": [],
+        "role": "assistant",
+        "content": "*[unsupported content: hologram_v9]*",
+        "timestamp": 1800000063,
+        "done": true,
+        "model": "gpt-test"
+      }
+    ]
+  },
+  "meta": {
+    "tags": [
+      "Synthetic Project",
+      "chatgpt-import"
+    ],
+    "chatgpt": {
+      "schemaVersion": 1,
+      "accountFingerprint": "acct_0123456789abcdef",
+      "conversationId": "00000000-0000-4000-8000-000000000001",
+      "projectId": "g-p-test0000000000000000000000000001",
+      "projectName": "Synthetic Project",
+      "exportedAt": "2027-01-15T09:00:00.000Z"
+    }
+  },
+  "pinned": false,
+  "archived": false,
+  "folder_id": null,
+  "created_at": 1800000000,
+  "updated_at": 1800000063
+}

@@ -1,0 +1,19 @@
+# dependencies / caches
+node_modules/
+.cache/
+
+# build output
+dist/
+*.zip
+
+# exports and real ChatGPT data: never commit
+exports/
+fixtures/private/
+
+# tooling noise
+coverage/
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/

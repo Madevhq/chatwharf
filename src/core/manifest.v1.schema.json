@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/chatwharf/manifest.v1.schema.json",
+  "title": "Chatwharf export manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generator",
+    "exportedAt",
+    "source",
+    "options",
+    "projects",
+    "conversations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "generator": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": ["chatwharf", "chatgpt-conversation-exporter"]
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service",
+        "origin",
+        "accountFingerprint"
+      ],
+      "properties": {
+        "service": {
+          "const": "chatgpt"
+        },
+        "origin": {
+          "const": "https://chatgpt.com"
+        },
+        "accountFingerprint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^acct_[0-9a-f]{16}$"
+        },
+        "accountLabel": {
+          "type": "string"
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "formats",
+        "includeReasoning",
+        "includeToolSteps",
+        "stripTracking"
+      ],
+      "properties": {
+        "formats": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "html",
+              "md",
+              "openwebui",
+              "raw"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "includeReasoning": {
+          "type": "boolean"
+        },
+        "includeToolSteps": {
+          "type": "boolean"
+        },
+        "stripTracking": {
+          "type": "boolean"
+        },
+        "downloadImages": {
+          "type": "boolean"
+        },
+        "downloadFiles": {
+          "type": "boolean"
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "parentId",
+          "dir"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^g-p-"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dir": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "conversations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "projectId",
+          "createdAt",
+          "updatedAt",
+          "models",
+          "files",
+          "assets",
+          "status",
+          "error"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^g-p-"
+          },
+          "createdAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "html": {
+                "type": "string"
+              },
+              "md": {
+                "type": "string"
+              },
+              "raw": {
+                "type": "string"
+              }
+            }
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "kind",
+                "name",
+                "status",
+                "path",
+                "reason"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "image",
+                    "file"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "ok",
+                    "absent",
+                    "skipped"
+                  ]
+                },
+                "path": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Path inside the export root (<dir>/assets/<name>); null when missing, skipped, or only embedded in the HTML file."
+                },
+                "reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "mimeType": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "MIME type of a downloaded file (optional, since 0.0.7)."
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Size of a downloaded file in bytes (optional, since 0.0.7)."
+                }
+              }
+            }
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "failed"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

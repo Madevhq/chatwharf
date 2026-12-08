@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Chatwharf",
+  "version": "1.0.0",
+  "description": "Export ChatGPT chats and projects to HTML, Markdown, Open WebUI JSON and raw JSON. Runs only when you click; nothing leaves your browser.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  "action": {
+    "default_title": "Chatwharf"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

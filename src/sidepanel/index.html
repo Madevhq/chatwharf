@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chatwharf</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Chatwharf</h1>
+        <div id="account" class="account" hidden>
+          <span class="muted">Account</span>
+          <code id="account-id"></code>
+          <input id="account-label" type="text" maxlength="40" placeholder="Name this account (optional)" aria-label="Account name" />
+        </div>
+        <p id="connection" class="notice" hidden></p>
+        <button id="connect-btn" type="button" hidden>Connect</button>
+      </header>
+
+      <section id="resume" class="banner" hidden>
+        <p id="resume-text"></p>
+        <div class="row">
+          <button id="resume-btn" type="button" class="primary">Resume</button>
+          <button id="partial-btn" type="button">Download what's done</button>
+          <button id="retry-btn" type="button">Retry failed</button>
+          <button id="discard-btn" type="button" class="danger">Discard</button>
+        </div>
+        <p id="resume-note" class="small" role="status" hidden></p>
+      </section>
+
+      <section id="picker" hidden>
+        <div class="row">
+          <input id="search" type="search" placeholder="Search loaded chats" aria-label="Search loaded chats" />
+          <button id="current-btn" type="button" title="Select the chat open in the ChatGPT tab">Current chat</button>
+        </div>
+        <div class="row small">
+          <span id="selection-count">Nothing selected</span>
+          <button id="refresh-btn" type="button" class="link" title="Load the project and chat lists again, for chats created or renamed since you connected. Your selection stays." disabled>&#x21bb; Refresh</button>
+          <button id="clear-btn" type="button" class="link">Clear selection</button>
+        </div>
+        <h2 class="group"><span>Projects <span id="projects-count" class="muted"></span></span><button id="projects-all-btn" type="button" disabled>Select all</button></h2>
+        <ul id="projects" class="tree"></ul>
+        <h2 class="group"><span>Chats <span class="muted">(not in a project)</span></span><button id="chats-all-btn" type="button" disabled>Select all</button></h2>
+        <ul id="chats" class="tree"></ul>
+        <div class="row">
+          <button id="more-btn" type="button">Load 100 more</button>
+          <button id="all-btn" type="button">Load all</button>
+        </div>
+      </section>
+
+      <details id="options">
+        <summary>Options</summary>
+        <fieldset>
+          <legend>Formats</legend>
+          <label><input id="opt-html" type="checkbox" /> HTML (one file per chat)</label>
+          <label><input id="opt-md" type="checkbox" /> Markdown (one file per chat)</label>
+          <label><input id="opt-openwebui" type="checkbox" /> Open WebUI import file</label>
+          <label><input id="opt-raw" type="checkbox" /> Raw ChatGPT JSON (lossless)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Content</legend>
+          <label><input id="opt-reasoning" type="checkbox" /> Include reasoning ("thinking")</label>
+          <label><input id="opt-tools" type="checkbox" /> Include tool steps (searches, tool calls)</label>
+          <label><input id="opt-tracking" type="checkbox" /> Remove tracking from links (utm_source)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Files</legend>
+          <label><input id="opt-ascii" type="checkbox" /> ASCII-only file names</label>
+          <label><input id="opt-single" type="checkbox" /> Single chat: save a plain file instead of a zip</label>
+          <label><input id="opt-clear-cache" type="checkbox" /> Clear the download cache after each export</label>
+        </fieldset>
+        <fieldset>
+          <legend>Images and files</legend>
+          <label><input id="opt-images" type="checkbox" /> Download images (uploads, generated images, charts)</label>
+          <label><input id="opt-files" type="checkbox" /> Download uploaded files (PDF, documents…, up to 25 MB each)</label>
+          <p class="muted small">Each file is one extra request. Files ChatGPT no longer has are marked as missing; the export still finishes.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Speed</legend>
+          <div class="row">
+            <label for="opt-delay">Pause between chats</label>
+            <input id="opt-delay" type="number" min="0.5" max="300" step="0.5" inputmode="decimal" /> <span>s</span>
+            <button id="delay-apply-btn" type="button">Apply</button>
+          </div>
+          <p id="delay-info" class="muted small"></p>
+        </fieldset>
+        <p class="muted small">Raw JSON is exactly what ChatGPT returns, including hidden metadata such as links from project files.</p>
+      </details>
+
+      <section id="actions">
+        <p id="eta" class="muted small"></p>
+        <div class="row">
+          <button id="export-btn" type="button" class="primary" disabled>Export</button>
+          <button id="pause-btn" type="button" hidden title="Stops after the current request. Everything downloaded so far is kept.">Pause</button>
+        </div>
+        <progress id="progress" max="1" value="0" hidden></progress>
+        <p id="counter" class="small" hidden></p>
+        <p id="status" role="status" aria-live="polite"></p>
+        <ul id="failed" class="failed"></ul>
+      </section>
+
+      <details id="tools">
+        <summary>Tools</summary>
+        <div class="row"><button id="projects-json-btn" type="button">Export project list</button></div>
+        <div class="row">
+          <button id="log-btn" type="button">Download log</button>
+          <button id="log-clear-btn" type="button">Clear log</button>
+        </div>
+        <div class="row">
+          <span id="cache-info" class="muted small"></span>
+          <button id="cache-clear-btn" type="button">Clear cache</button>
+        </div>
+        <p class="muted small">Runs only when you click. Nothing is sent anywhere: exports, cache and log stay on this computer.</p>
+        <p id="version" class="muted small"></p>
+      </details>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
