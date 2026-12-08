@@ -2,6 +2,11 @@
 
 All notable changes to Chatwharf. Versions follow the extension's `manifest.json`.
 
+## 1.0.1 (2026-12-08)
+
+- The Chatwharf logo is now the extension icon (toolbar, extensions page, side panel button).
+- Shorter extension description, ready for the Chrome Web Store.
+
 ## 1.0.0 (2026-12-08)
 
 First public release.
