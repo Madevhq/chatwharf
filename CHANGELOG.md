@@ -2,6 +2,10 @@
 
 All notable changes to Chatwharf. Versions follow the extension's `manifest.json`.
 
+## 1.0.2 (2026-12-09)
+
+- Simpler toolbar icon (16 and 32 px) that stays readable on light and dark toolbars.
+
 ## 1.0.1 (2026-12-08)
 
 - The Chatwharf logo is now the extension icon (toolbar, extensions page, side panel button).
