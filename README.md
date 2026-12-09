@@ -6,9 +6,13 @@
 
 **Export your ChatGPT conversations, whole projects included, to HTML, Markdown, Open WebUI JSON and raw JSON. One zip, built in your browser.**
 
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/chatwharf/nkiahhefkplmebfgehgjdlhbpkjmhgdb"><img src="assets/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="206"></a>
+</p>
+
 Chatwharf is a Chrome extension. It runs only when you click, reads only your own chats from your own logged-in ChatGPT account, and nothing leaves your browser.
 
-> Not affiliated with or endorsed by OpenAI. ChatGPT is a trademark of OpenAI.
+> Not affiliated with or endorsed by OpenAI. ChatGPT is a trademark of OpenAI. Chrome and the Chrome Web Store are trademarks of Google LLC.
 
 ## Features
 
@@ -37,7 +41,9 @@ Chatwharf is a Chrome extension. It runs only when you click, reads only your ow
 
 ## Install
 
-Chatwharf is not in the Chrome Web Store yet. To install it from source (Node.js 24 or newer):
+**From the Chrome Web Store:** open [Chatwharf in the Chrome Web Store](https://chromewebstore.google.com/detail/chatwharf/nkiahhefkplmebfgehgjdlhbpkjmhgdb), click **Add to Chrome**, then reload any open chatgpt.com tab once. Chrome keeps the extension up to date. Requires Chrome 116 or newer.
+
+**From source** (Node.js 24 or newer):
 
 ```sh
 npm ci
@@ -46,7 +52,7 @@ npm run build
 
 Then, in Chrome 116 or newer: open `chrome://extensions`, switch on **Developer mode**, click **Load unpacked** and select the `dist/` folder. Reload any open chatgpt.com tab once.
 
-**Updating:** build again, click **Reload** on the extension in `chrome://extensions`, and reload the ChatGPT tab. Don't remove the extension: that deletes its cache and any unfinished export.
+**Updating a source install:** build again, click **Reload** on the extension in `chrome://extensions`, and reload the ChatGPT tab. Don't remove the extension: that deletes its cache and any unfinished export.
 
 ## Use
 
