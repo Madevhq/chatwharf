@@ -7,7 +7,13 @@
 **Export your ChatGPT conversations, whole projects included, to HTML, Markdown, Open WebUI JSON and raw JSON. One zip, built in your browser.**
 
 <p align="center">
-  <a href="https://chromewebstore.google.com/detail/chatwharf/nkiahhefkplmebfgehgjdlhbpkjmhgdb"><img src="assets/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="206"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Madevhq/chatwharf?color=red" alt="License: GPL-3.0"></a>
+  <a href="https://github.com/Madevhq/chatwharf/releases/latest"><img src="https://img.shields.io/github/v/release/Madevhq/chatwharf?color=blue" alt="Latest release"></a>
+  <a href="https://chromewebstore.google.com/detail/chatwharf/nkiahhefkplmebfgehgjdlhbpkjmhgdb"><img src="https://img.shields.io/chrome-web-store/v/nkiahhefkplmebfgehgjdlhbpkjmhgdb?label=Chrome%20Web%20Store&color=4285F4" alt="Chrome Web Store version"></a>
+</p>
+
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/chatwharf/nkiahhefkplmebfgehgjdlhbpkjmhgdb"><img src="assets/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" height="60"></a>
 </p>
 
 Chatwharf is a Chrome extension. It runs only when you click, reads only your own chats from your own logged-in ChatGPT account, and nothing leaves your browser.
