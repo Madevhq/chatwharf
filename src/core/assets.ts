@@ -130,6 +130,19 @@ export function isCompressedMime(mime: string | null): boolean {
   return /^application\/(zip|pdf|gzip|x-7z-compressed|vnd\.openxmlformats-officedocument\.)/.test(b)
 }
 
+/** Already-compressed file types by extension (Office and OpenDocument files are zip containers). */
+const COMPRESSED_EXT = /\.(docx|docm|dotx|xlsx|xlsm|xltx|pptx|pptm|ppsx|potx|odt|ods|odp|odg|epub|zip|gz|tgz|7z|rar|jar|apk|pdf|heic|heif|avif|jpe?g|png|gif|webp|mp3|m4a|aac|ogg|oga|opus|flac|mp4|m4v|mov|webm|mkv|avi)$/i
+
+/**
+ * Store in the zip as is (no deflate): already-compressed types, and by extension when the service sends no usable
+ * type (some files, e.g. Office documents and HEIC photos, come as plain bytes).
+ */
+export function isCompressedFile(mime: string | null, name: string): boolean {
+  if (isCompressedMime(mime)) return true
+  const b = baseMime(mime)
+  return (!b || b === 'application/octet-stream') && COMPRESSED_EXT.test(name)
+}
+
 /** Base64 of bytes (chunked: String.fromCharCode has an argument limit). */
 export function toBase64(data: Uint8Array): string {
   let s = ''

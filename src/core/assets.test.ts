@@ -1,6 +1,6 @@
 // Images and files: references, names inside assets/, type sniffing, encoding helpers.
 import { describe, expect, it } from 'vitest'
-import { assetExt, assetFileName, assetRefs, encodePath, fromBase64, isCompressedMime, isEmbeddable, isFileId, reasonText, sniffImageMime, toBase64 } from './assets'
+import { assetExt, assetFileName, assetRefs, encodePath, fromBase64, isCompressedFile, isCompressedMime, isEmbeddable, isFileId, reasonText, sniffImageMime, toBase64 } from './assets'
 import type { Conversation } from './model'
 
 const PNG = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0])
@@ -92,6 +92,16 @@ describe('type checks', () => {
     expect(isCompressedMime('image/png')).toBe(true)
     expect(isCompressedMime('application/pdf')).toBe(true)
     expect(isCompressedMime('text/plain')).toBe(false)
+  })
+  it('stores Office files, HEIC photos and other compressed files by extension when the type is missing', () => {
+    expect(isCompressedFile(null, 'Deck (1a2b3c4d).pptx')).toBe(true)
+    expect(isCompressedFile('application/octet-stream', 'IMG_0001.HEIC')).toBe(true)
+    expect(isCompressedFile(null, 'report.docx')).toBe(true)
+    expect(isCompressedFile(null, 'notes.txt')).toBe(false)
+    expect(isCompressedFile(null, 'mail.msg')).toBe(false)
+    // A real type wins over the extension
+    expect(isCompressedFile('text/plain', 'odd.zip')).toBe(false)
+    expect(isCompressedFile('application/pdf', 'scan')).toBe(true)
   })
 })
 

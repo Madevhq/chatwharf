@@ -6,7 +6,7 @@
  * Open WebUI file is exported too: the importer uploads files from assets/).
  * Works on partial jobs too ("Download what's done so far"): chats not fetched yet are listed as failed.
  */
-import { assetFileName, assetRefs, type AssetView, isCompressedMime, isEmbeddable, MAX_EMBED_BYTES, reasonText, toBase64 } from '../core/assets'
+import { assetFileName, assetRefs, type AssetView, isCompressedFile, isEmbeddable, MAX_EMBED_BYTES, reasonText, toBase64 } from '../core/assets'
 import { cleanName, fitName, MAX_DIR_UNITS, NameAllocator } from '../core/filename'
 import { renderHtml } from '../core/html'
 import { buildManifest, manifestEntry, type ExportManifest, type ManifestConversation, type ManifestProject } from '../core/manifest'
@@ -137,7 +137,7 @@ export async function buildExport(job: Job, store: ExportStore, opts: BuildOptio
         const full = `${dir}/${rel}`
         if (!written.has(full)) {
           written.add(full)
-          await emit({ path: `${root}/${full}`, data: a.data, binary: true, store: isCompressedMime(mime) })
+          await emit({ path: `${root}/${full}`, data: a.data, binary: true, store: isCompressedFile(mime, name) })
         }
       }
       views.set(ref.fileId, {

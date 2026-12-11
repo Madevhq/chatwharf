@@ -2,6 +2,11 @@
 
 All notable changes to Chatwharf. Versions follow the extension's `manifest.json`.
 
+## 1.0.3 (2026-12-11)
+
+- Fixed: attached files (for example PowerPoint presentations) could end up damaged inside the export zip, so zip tools refused to extract them. The cause was a bug in the compression library; Chatwharf now uses fflate 0.8.4 and checks every compressed file before writing it, storing it uncompressed if the check fails. Chat texts were not affected.
+- Files that are already compressed (Office documents, PDFs, photos, videos, archives) are stored in the zip as they are, also when the download does not say what type they are.
+
 ## 1.0.2 (2026-12-09)
 
 - Simpler toolbar icon (16 and 32 px) that stays readable on light and dark toolbars.
